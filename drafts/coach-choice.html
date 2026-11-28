@@ -1,0 +1,28 @@
+<!-- DRAFT: let learners choose how they get coaching, right before Start call. Not live. -->
+<fieldset class="coach-choice">
+  <legend>How would you like your coaching?</legend>
+  <label class="cc-option">
+    <input type="radio" name="coaching" value="live" checked />
+    <span class="cc-body">
+      <strong>💬 Live, as you go</strong>
+      <span>Short notes after each thing you say. Helpful for a first try.</span>
+    </span>
+  </label>
+  <label class="cc-option">
+    <input type="radio" name="coaching" value="end" />
+    <span class="cc-body">
+      <strong>🎧 At the end</strong>
+      <span>Have the conversation naturally. All the feedback comes in your debrief.</span>
+    </span>
+  </label>
+</fieldset>
+<style>
+.coach-choice { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.coach-choice legend { font-weight: 700; margin-bottom: 8px; padding: 0; }
+.cc-option { display: flex; gap: 10px; align-items: flex-start; border: 2px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; background: var(--surface); }
+.cc-option:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); }
+.cc-option input { margin-top: 4px; accent-color: var(--brand); }
+.cc-body strong { display: block; }
+.cc-body span { display: block; color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 640px) { .coach-choice { grid-template-columns: 1fr; } }
+</style>
