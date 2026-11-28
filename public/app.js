@@ -174,7 +174,11 @@ function openGuide(guide) {
 for (const btn of document.querySelectorAll("[data-guide]")) {
   btn.addEventListener("click", () => openGuide(GUIDES[btn.dataset.guide]));
 }
-$("guide-close").addEventListener("click", () => $("guide-dialog").close());
+// ✕ on a single policy goes back to the list of policies; ✕ on the list closes.
+$("guide-close").addEventListener("click", () => {
+  if ($("guide-sections").querySelector(".policy-doc")) return showPolicyIndex(POLICY_LIBRARY);
+  $("guide-dialog").close();
+});
 $("guide-dialog").addEventListener("close", updatePrepCards);
 $("guide-dialog").addEventListener("click", (e) => {
   if (e.target === $("guide-dialog")) $("guide-dialog").close(); // tap outside to close
@@ -614,6 +618,7 @@ if (!SpeechRecognition) {
     let text = "";
     for (const r of e.results) text += r[0].transcript;
     $("message").value = (spokenSoFar ? spokenSoFar + " " : "") + text.trim();
+    restarts = 0; // they're still talking, so keep listening as long as they need
   };
   recognition.onerror = (e) => {
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {

@@ -37,6 +37,12 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 - [x] "How it works" is now a three-step strip (Prepare → Talk with Jordan → Get your debrief), plus "You speak first" under Start call (November 2026)
 
+## User test 4 (Jasmin's dad, November 28, 2026)
+
+- Read every resource, including all the policies, and asked the right first question (is the cause something at work or outside it?).
+- Fixed: ✕ on a policy document now goes back to the policy list (it used to close the whole library); speech-to-text heard "Jordan" as "John" and Jordan kept correcting him, so now Jordan and the coach ignore transcription mistakes; the mic stopped during long messages, so now speaking resets the restart limit.
+- To decide: remove the "Call settings" box from the start screen, since the call pop-up now asks about tips.
+
 ## User test 3 (Jasmin's sister, November 28, 2026)
 
 - Didn't know how to start talking: added a "How to talk with Jordan" pop-up on the first call (tap the mic, tap again or Send, and HR policies are available anytime).
