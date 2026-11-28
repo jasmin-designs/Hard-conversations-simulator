@@ -148,3 +148,14 @@ h1, h2, h3, .scenario-head h2 { font-family: "Space Grotesk", system-ui, sans-se
 .howto-steps { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 8px; }
 .howto-tip { background: var(--brand-soft); border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: .95rem; }
 .howto-dialog .confirm-actions { justify-content: flex-start; }
+
+/* ---- "Want tips while you talk?" (first-call pop-up) ---- */
+.tipq { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+.tipq h3 { font-size: 1rem; }
+.tipq button { display: flex; gap: 10px; align-items: flex-start; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+.tipq button.pick { border-color: var(--brand); background: var(--brand-soft); }
+.tipq button strong { display: block; }
+.tipq button small { display: block; color: var(--ink-soft); font-size: .85rem; }
+.tipq .tipq-note { color: var(--ink-soft); font-size: .82rem; }
+.tipq button:hover { border-color: var(--brand); }
+.tipq-note { color: var(--ink-soft); font-size: .85rem; }

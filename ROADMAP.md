@@ -41,6 +41,7 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 - Didn't know how to start talking: added a "How to talk with Jordan" pop-up on the first call (tap the mic, tap again or Send, and HR policies are available anytime).
 - Found the live coach distracting: the third tester to say so (after Steve and Alicia).
+- Decision: learners choose. The first-call pop-up asks "Want tips while you talk?" (Yes, show tips as I go / No, save all feedback for the end), with nothing pre-selected. Jasmin found live tips really helpful, so both kinds of learners are served.
 
 ## User test 2 (Steve, November 21, 2026)
 

@@ -690,10 +690,18 @@ $("end-btn").addEventListener("click", () => {
   if (managerTurns === 0) return endCall();
   $("confirm-dialog").showModal();
 });
-$("howto-ok").addEventListener("click", () => {
-  $("howto-dialog").close();
+// "Want tips while you talk?" Each answer sets the coach and closes the pop-up.
+for (const btn of document.querySelectorAll("#howto-dialog [data-tips]")) {
+  btn.addEventListener("click", () => {
+    setCoach(btn.dataset.tips === "on");
+    $("howto-dialog").close();
+    try { localStorage.setItem("seenHowTo", "yes"); } catch { /* fine */ }
+    $("message").focus();
+  });
+}
+// Closing the pop-up any other way (for example Escape) keeps the current setting.
+$("howto-dialog").addEventListener("cancel", () => {
   try { localStorage.setItem("seenHowTo", "yes"); } catch { /* fine */ }
-  $("message").focus();
 });
 $("confirm-keep").addEventListener("click", () => $("confirm-dialog").close());
 $("confirm-end").addEventListener("click", () => {
