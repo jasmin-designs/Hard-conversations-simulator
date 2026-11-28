@@ -129,3 +129,17 @@ h1, h2, h3, .scenario-head h2 { font-family: "Space Grotesk", system-ui, sans-se
   .hero::after { width: 120px; height: 120px; right: -50px; top: -50px; }
   .hero::before { width: 80px; height: 80px; right: 20px; bottom: -50px; }
 }
+
+/* ---- "How it works" as a three-step strip ---- */
+.how-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; }
+.hs-step { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.hs-step strong { display: block; font-size: 1rem; }
+.hs-step small { display: block; color: var(--ink-soft); font-size: .85rem; line-height: 1.3; }
+.hs-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; }
+.hs-icon svg { width: 22px; height: 22px; fill: currentColor; }
+.hs-arrow { color: var(--ink-soft); font-size: 1.2rem; flex: none; }
+.speak-first { color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 640px) {
+  .how-strip { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px 16px; }
+  .hs-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 13px; line-height: 1; }
+}
