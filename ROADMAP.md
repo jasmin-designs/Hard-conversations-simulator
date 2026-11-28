@@ -40,6 +40,19 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 - [ ] **To switch on reliable voice input (Jasmin, when ready):** create a new ElevenLabs key with **Text to Speech** and **Speech to Text** access, paste it into Vercel as `ELEVENLABS_API_KEY` (Production and Preview), redeploy, then delete the old key. Until then, the mic uses the browser's listening.
 - [x] **Reliable voice input:** the mic now records and uses ElevenLabs speech-to-text (`api/transcribe.js`), falling back to browser listening if it's unavailable. Requires the ElevenLabs key to have Speech to Text access. Tap to record, tap again (or Send) to send.
 
+## Family debrief: Jasmin, her dad, and Steve (November 28, 2026)
+
+A live example of the classroom debrief: three people, three approaches, one lively discussion.
+- **Dad (skeptical, traditional style):** "Excellent app… thought-provoking… offers a different perspective." Concerns: managers face time pressure "from up top"; not every employee warrants the same investment (a stellar employee with a sudden change vs. a marginal one); the company's interests come first; "you can't use the same tool for every individual situation." His own approach ("Tell us what we can do to help you be better") is close to what the coach rewards, with clearer consequences.
+- **Steve:** the real value is a group of managers each doing the exercise, then discussing how they handled it.
+- **Facilitator discussion questions (from this debate):**
+  - How much time and support should a manager invest, and what decides that?
+  - Where's the line between supporting someone and getting into their personal business?
+  - How do you balance the company's interests with the employee's?
+  - What would you do differently with a less reliable employee?
+  - What would you do if your own manager were pressuring you about the missed deadlines?
+- **Scenario variation ideas:** a time-limited call ("10 minutes before your next meeting"); pressure from the manager's own boss; a less reliable employee with a weaker track record.
+
 ## User test 4 (Jasmin's dad, November 28, 2026)
 
 - Second round (by voice, on iPhone): the browser mic failed with "audio-capture" and mis-transcribed words. Interim fix: when the mic fails on a phone, the app suggests the keyboard's own dictation; the call pop-up mentions it too. Real fix: the new ElevenLabs key with Speech to Text.
