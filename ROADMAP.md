@@ -42,6 +42,9 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 ## User test 4 (Jasmin's dad, November 28, 2026)
 
+- Second round (by voice, on iPhone): the browser mic failed with "audio-capture" and mis-transcribed words. Interim fix: when the mic fails on a phone, the app suggests the keyboard's own dictation; the call pop-up mentions it too. Real fix: the new ElevenLabs key with Speech to Text.
+- After seeing the debrief, Jasmin's dad (who first felt the approach was "babying" Jordan) concluded: "That just taught me something… there could be a different approach." Support and accountability together: try the plan, review at four weeks, and only then consider formal steps.
+
 - Read every resource, including all the policies, and asked the right first question (is the cause something at work or outside it?).
 - Fixed: ✕ on a policy document now goes back to the policy list (it used to close the whole library); speech-to-text heard "Jordan" as "John" and Jordan kept correcting him, so now Jordan and the coach ignore transcription mistakes; the mic stopped during long messages, so now speaking resets the restart limit.
 - Removed the "Call settings" box from the start screen: the call pop-up asks about tips, and the Coach button and "Try instead" switch are on the call screen.

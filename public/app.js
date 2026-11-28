@@ -631,7 +631,16 @@ if (!SpeechRecognition) {
       $("message").placeholder = `Say something to ${name}…`;
       toast("Microphone access is blocked. Allow it in your browser or phone settings, or type instead.");
     } else if (e.error !== "no-speech" && e.error !== "aborted") {
-      toast(`Voice input stopped (${e.error}). You can type instead.`);
+      // Stop cleanly and point to something that works (phone keyboards have reliable dictation).
+      userStopped = true;
+      listening = false;
+      $("mic-btn").setAttribute("aria-pressed", "false");
+      $("message").placeholder = `Say something to ${name}…`;
+      toast(
+        isIOS || /Android/.test(navigator.userAgent)
+          ? "The mic stopped. Tip: tap the text box and use your keyboard's 🎙️ dictation instead, then tap Send."
+          : "The mic stopped. Tap it to try again, or type instead."
+      );
     }
   };
   recognition.onend = () => {
