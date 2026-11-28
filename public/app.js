@@ -230,6 +230,7 @@ applyCoach();
 // ---------- What the learner looked at (for the debrief) ----------
 // Which HR policies were opened, and when: before, during, or after the call.
 let prepLog = { policies: {}, libraryBefore: false, libraryDuring: false, toolkitBefore: false, profileBefore: false };
+queueMicrotask(updatePrepCards); // set the reminder text once the page is ready
 function phase() {
   if (!$("call-screen").hidden) return "during";
   if (!$("debrief-screen").hidden) return "after";

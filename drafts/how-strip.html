@@ -1,0 +1,31 @@
+<!-- DRAFT: three-step "How it works" strip (replaces the five-sentence list). Not live. -->
+<section class="how-strip" aria-label="How it works">
+  <div class="hs-step">
+    <span class="hs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5zM8 12v2h8v-2zm0 4v2h8v-2z"/></svg></span>
+    <span><strong>Prepare</strong><small>Optional: know Jordan, check the rules</small></span>
+  </div>
+  <span class="hs-arrow" aria-hidden="true">→</span>
+  <div class="hs-step">
+    <span class="hs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></span>
+    <span><strong>Talk with Jordan</strong><small>By voice or typing</small></span>
+  </div>
+  <span class="hs-arrow" aria-hidden="true">→</span>
+  <div class="hs-step">
+    <span class="hs-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h3v11H5zm5.5-5h3v16h-3zM16 13h3v7h-3z"/></svg></span>
+    <span><strong>Get your debrief</strong><small>What worked, what to try next</small></span>
+  </div>
+</section>
+<style>
+.how-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 20px; }
+.hs-step { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+.hs-step strong { display: block; font-size: 1rem; }
+.hs-step small { display: block; color: var(--ink-soft); font-size: .85rem; line-height: 1.3; }
+.hs-icon { flex: none; width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; }
+.hs-icon svg { width: 22px; height: 22px; fill: currentColor; }
+.hs-arrow { color: var(--ink-soft); font-size: 1.2rem; flex: none; }
+.speak-first { color: var(--ink-soft); font-size: .9rem; }
+@media (max-width: 640px) {
+  .how-strip { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px 16px; }
+  .hs-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 13px; line-height: 1; }
+}
+</style>
