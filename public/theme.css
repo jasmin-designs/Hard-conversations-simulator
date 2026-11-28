@@ -143,3 +143,8 @@ h1, h2, h3, .scenario-head h2 { font-family: "Space Grotesk", system-ui, sans-se
   .how-strip { flex-direction: column; align-items: stretch; gap: 6px; padding: 14px 16px; }
   .hs-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 13px; line-height: 1; }
 }
+
+/* ---- "How to talk with Jordan" pop-up (first call) ---- */
+.howto-steps { margin: 6px 0 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.howto-tip { background: var(--brand-soft); border-radius: 12px; padding: 10px 12px; margin-top: 12px; font-size: .95rem; }
+.howto-dialog .confirm-actions { justify-content: flex-start; }

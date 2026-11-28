@@ -276,6 +276,13 @@ $("start-btn").addEventListener("click", () => {
   timerId = setInterval(updateTimer, 1000);
   updateTimer();
   setStatus(`Connected with ${name}. You start the conversation.`);
+  // First call on this device: show how to talk with Jordan.
+  let seenHowTo = false;
+  try { seenHowTo = localStorage.getItem("seenHowTo") === "yes"; } catch { /* show it */ }
+  if (!seenHowTo) {
+    if (!SpeechRecognition) $("howto-mic").innerHTML = "<strong>Type your message</strong> in the box at the bottom.";
+    setTimeout(() => $("howto-dialog").showModal(), 150);
+  }
   $("message").focus();
 });
 
@@ -682,6 +689,11 @@ $("end-btn").addEventListener("click", () => {
   const managerTurns = transcript.filter((t) => t.role === "manager").length;
   if (managerTurns === 0) return endCall();
   $("confirm-dialog").showModal();
+});
+$("howto-ok").addEventListener("click", () => {
+  $("howto-dialog").close();
+  try { localStorage.setItem("seenHowTo", "yes"); } catch { /* fine */ }
+  $("message").focus();
 });
 $("confirm-keep").addEventListener("click", () => $("confirm-dialog").close());
 $("confirm-end").addEventListener("click", () => {

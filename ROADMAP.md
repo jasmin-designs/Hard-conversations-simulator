@@ -37,6 +37,11 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 - [x] "How it works" is now a three-step strip (Prepare → Talk with Jordan → Get your debrief), plus "You speak first" under Start call (November 2026)
 
+## User test 3 (Jasmin's sister, November 28, 2026)
+
+- Didn't know how to start talking: added a "How to talk with Jordan" pop-up on the first call (tap the mic, tap again or Send, and HR policies are available anytime).
+- Found the live coach distracting: the third tester to say so (after Steve and Alicia).
+
 ## User test 2 (Steve, November 21, 2026)
 
 - Liked: the new look ("brighter, easier to look at"), the "Reviewed" prep cards, talking instead of typing, and the skill-score reasons.
