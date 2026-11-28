@@ -41,7 +41,7 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 - Read every resource, including all the policies, and asked the right first question (is the cause something at work or outside it?).
 - Fixed: ✕ on a policy document now goes back to the policy list (it used to close the whole library); speech-to-text heard "Jordan" as "John" and Jordan kept correcting him, so now Jordan and the coach ignore transcription mistakes; the mic stopped during long messages, so now speaking resets the restart limit.
-- To decide: remove the "Call settings" box from the start screen, since the call pop-up now asks about tips.
+- Removed the "Call settings" box from the start screen: the call pop-up asks about tips, and the Coach button and "Try instead" switch are on the call screen.
 
 ## User test 3 (Jasmin's sister, November 28, 2026)
 
