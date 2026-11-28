@@ -37,6 +37,7 @@ One complete scenario, live at **hard-conversations-simulator.vercel.app**:
 
 - [x] "How it works" is now a three-step strip (Prepare → Talk with Jordan → Get your debrief), plus "You speak first" under Start call (November 2026)
 
+- [ ] **To switch on reliable voice input (Jasmin, when ready):** create a new ElevenLabs key with **Text to Speech** and **Speech to Text** access, paste it into Vercel as `ELEVENLABS_API_KEY` (Production and Preview), redeploy, then delete the old key. Until then, the mic uses the browser's listening.
 - [x] **Reliable voice input:** the mic now records and uses ElevenLabs speech-to-text (`api/transcribe.js`), falling back to browser listening if it's unavailable. Requires the ElevenLabs key to have Speech to Text access. Tap to record, tap again (or Send) to send.
 
 ## User test 4 (Jasmin's dad, November 28, 2026)
