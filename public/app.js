@@ -276,9 +276,11 @@ $("start-btn").addEventListener("click", () => {
   timerId = setInterval(updateTimer, 1000);
   updateTimer();
   setStatus(`Connected with ${name}. You start the conversation.`);
-  // First call on this device: show how to talk with Jordan.
+  // Show how to talk with Jordan at the start of every call (for now).
+  // To show it only on someone's first call, set this to true.
+  const HOWTO_FIRST_CALL_ONLY = false;
   let seenHowTo = false;
-  try { seenHowTo = localStorage.getItem("seenHowTo") === "yes"; } catch { /* show it */ }
+  try { seenHowTo = HOWTO_FIRST_CALL_ONLY && localStorage.getItem("seenHowTo") === "yes"; } catch { /* show it */ }
   if (!seenHowTo) {
     if (!SpeechRecognition) $("howto-mic").innerHTML = "<strong>Type your message</strong> in the box at the bottom.";
     setTimeout(() => $("howto-dialog").showModal(), 150);
