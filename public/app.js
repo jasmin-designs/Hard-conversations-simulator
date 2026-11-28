@@ -335,6 +335,8 @@ function toast(text) {
 // ---------- One turn of the conversation ----------
 $("composer").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (recording) return stopRecording(true);
+  if (transcribing) return;
   if (listening) {
     userStopped = true;
     recognition.stop(); // sending happens when the mic finishes
@@ -690,6 +692,128 @@ function stopListeningUI() {
   $("message").placeholder = `Say something to ${name}…`;
 }
 
+// ---------- Voice input via speech-to-text service (preferred) ----------
+// Records the learner's voice and sends it to /api/transcribe. Much more
+// reliable than browser listening, especially on iPhones. If the service is
+// unavailable, the browser's built-in listening (above) is used instead.
+let serverSTT = false;
+let recording = false;
+let transcribing = false;
+let recorder = null;
+let micStream = null;
+let chunks = [];
+let sendAfterStop = false;
+const canRecord = Boolean(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+
+if (canRecord) {
+  fetch("/api/transcribe")
+    .then((r) => (r.ok ? r.json() : { enabled: false }))
+    .then((d) => {
+      serverSTT = Boolean(d.enabled);
+      if (serverSTT) {
+        $("mic-btn").hidden = false;
+        $("mic-note").hidden = true;
+      }
+    })
+    .catch(() => {});
+}
+
+function pickMimeType() {
+  for (const t of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) {
+    if (MediaRecorder.isTypeSupported?.(t)) return t;
+  }
+  return "";
+}
+
+async function startRecording() {
+  stopSpeaking(); // don't record Jordan
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch {
+    toast("Microphone access is blocked. Allow it in your browser or phone settings, or type instead.");
+    return;
+  }
+  const mimeType = pickMimeType();
+  recorder = new MediaRecorder(micStream, mimeType ? { mimeType } : undefined);
+  chunks = [];
+  recorder.ondataavailable = (e) => e.data && e.data.size && chunks.push(e.data);
+  recorder.onstop = onRecordingStopped;
+  recorder.start();
+  recording = true;
+  $("mic-btn").setAttribute("aria-pressed", "true");
+  $("message").placeholder = "Recording… tap the mic again (or Send) when you're done";
+}
+
+function stopRecording(send) {
+  if (!recording) return;
+  sendAfterStop = send;
+  recording = false;
+  $("mic-btn").setAttribute("aria-pressed", "false");
+  try { recorder.stop(); } catch { onRecordingStopped(); }
+}
+
+async function onRecordingStopped() {
+  micStream?.getTracks().forEach((t) => t.stop());
+  micStream = null;
+  $("message").placeholder = `Say something to ${name}…`;
+  if (!sendAfterStop || $("call-screen").hidden) return;
+  const blob = new Blob(chunks, { type: recorder?.mimeType || "audio/webm" });
+  if (!blob.size) return toast("I didn't catch anything. Tap the mic and try again.");
+
+  transcribing = true;
+  $("mic-btn").disabled = true;
+  $("send-btn").disabled = true;
+  $("message").placeholder = "Turning your words into text…";
+  try {
+    const audio = await new Promise((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(String(fr.result).split(",")[1] || "");
+      fr.onerror = reject;
+      fr.readAsDataURL(blob);
+    });
+    const res = await fetch("/api/transcribe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ audio, type: blob.type }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (data.code === "no_permission" || data.code === "not_setup") serverSTT = false; // use browser listening from now on
+      throw new Error(data.error || "Speech-to-text failed");
+    }
+    const typed = $("message").value.trim();
+    const text = [typed, data.text].filter(Boolean).join(" ").trim();
+    if (!text) {
+      toast("I didn't catch that. Tap the mic and try again, or type instead.");
+      return;
+    }
+    $("message").value = "";
+    sendTurn(text);
+  } catch (err) {
+    console.warn(err);
+    toast("Sorry, I couldn't hear that clearly. Please try again, or type instead.");
+  } finally {
+    transcribing = false;
+    $("mic-btn").disabled = false;
+    $("send-btn").disabled = false;
+    $("message").placeholder = `Say something to ${name}…`;
+  }
+}
+
+// Runs before the browser-listening handler; takes over when the service is available.
+$("composer").addEventListener(
+  "click",
+  (e) => {
+    if (!e.target.closest("#mic-btn")) return;
+    if (!serverSTT || !canRecord) return; // fall back to browser listening
+    e.stopPropagation();
+    if (transcribing || busy) return;
+    if (recording) stopRecording(true);
+    else startRecording();
+  },
+  { capture: true }
+);
+
 // ---------- End call and debrief ----------
 // Ask before ending, so one accidental tap doesn't end the conversation.
 $("end-btn").addEventListener("click", () => {
@@ -717,6 +841,7 @@ $("confirm-end").addEventListener("click", () => {
 });
 
 function endCall() {
+  if (recording) stopRecording(false);
   if (listening) {
     userStopped = true;
     recognition.abort();

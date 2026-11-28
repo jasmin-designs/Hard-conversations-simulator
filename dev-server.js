@@ -24,6 +24,7 @@ const routes = {
   "/api/coach": (await import("./api/coach.js")).default,
   "/api/debrief": (await import("./api/debrief.js")).default,
   "/api/voice": (await import("./api/voice.js")).default,
+  "/api/transcribe": (await import("./api/transcribe.js")).default,
 };
 
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml" };
