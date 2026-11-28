@@ -1,0 +1,7 @@
+.tipq { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+.tipq h3 { font-size: 1rem; }
+.tipq button { display: flex; gap: 10px; align-items: flex-start; text-align: left; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 10px 12px; cursor: pointer; }
+.tipq button.pick { border-color: var(--brand); background: var(--brand-soft); }
+.tipq button strong { display: block; }
+.tipq button small { display: block; color: var(--ink-soft); font-size: .85rem; }
+.tipq .tipq-note { color: var(--ink-soft); font-size: .82rem; }
