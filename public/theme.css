@@ -34,7 +34,7 @@ h1, h2, h3, .scenario-head h2 { font-family: "Space Grotesk", system-ui, sans-se
 .bubble.manager .who { opacity: .8; }
 .avatar-lg.speaking::before { border-color: rgba(127, 209, 199, .95); }
 .live-dot { background: #7fd1c7; box-shadow: 0 0 0 4px rgba(127, 209, 199, .2); }
-.composer input:focus { border-color: #7fd1c7; }
+.composer textarea:focus { border-color: #7fd1c7; }
 .btn-danger { background: #cf4438; color: #ffffff; }
 .btn-danger:hover { background: #b83b30; }
 .coach-head h2 { color: var(--brand); }
@@ -160,3 +160,7 @@ h1, h2, h3, .scenario-head h2 { font-family: "Space Grotesk", system-ui, sans-se
 .tipq button:hover { border-color: var(--brand); }
 .tipq-note { color: var(--ink-soft); font-size: .85rem; }
 .howto-hint { display: block; color: var(--ink-soft); font-size: .88rem; }
+
+/* ---- Message box grows as you type or dictate (up to about 6 lines) ---- */
+.composer { align-items: flex-end; }
+.composer textarea { resize: none; overflow-y: auto; line-height: 1.4; min-height: 44px; max-height: 9.5em; border-radius: 22px; font: inherit; }

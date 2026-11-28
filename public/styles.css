@@ -190,12 +190,12 @@ input:focus-visible + .switch { outline: 3px solid var(--accent); outline-offset
 @keyframes blink { 50% { opacity: 0.25; } }
 
 .composer { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-.composer input {
+.composer input, .composer textarea {
   flex: 1; min-width: 0; background: var(--call-surface); color: var(--call-ink); border: 1.5px solid transparent;
   border-radius: 999px; padding: 10px 16px; font: inherit;
 }
-.composer input::placeholder { color: var(--call-soft); }
-.composer input:focus { outline: none; border-color: #5aa5b8; }
+.composer textarea::placeholder { color: var(--call-soft); }
+.composer textarea:focus { outline: none; border-color: #5aa5b8; }
 .mic-btn {
   width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--call-surface); color: var(--call-ink);
   display: grid; place-items: center; cursor: pointer; flex: none; font-size: 1.2rem;

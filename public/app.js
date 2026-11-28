@@ -333,6 +333,27 @@ function toast(text) {
 }
 
 // ---------- One turn of the conversation ----------
+// The message box grows with the text, so long messages are easy to read and fix.
+function fitMessageBox() {
+  const box = $("message");
+  box.style.height = "auto";
+  box.style.height = `${Math.min(box.scrollHeight + 2, box.offsetHeight > 0 ? 9999 : 9999)}px`;
+}
+$("message").addEventListener("input", fitMessageBox);
+// Enter sends; Shift+Enter starts a new line (on computers). Phones use the Send button.
+$("message").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !/iP(hone|ad|od)|Android/.test(navigator.userAgent)) {
+    e.preventDefault();
+    $("composer").requestSubmit();
+  }
+});
+// Text set by the mic also resizes the box.
+const messageValue = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value");
+Object.defineProperty($("message"), "value", {
+  get() { return messageValue.get.call(this); },
+  set(v) { messageValue.set.call(this, v); requestAnimationFrame(fitMessageBox); },
+});
+
 $("composer").addEventListener("submit", (e) => {
   e.preventDefault();
   if (recording) return stopRecording(true);
